@@ -1,0 +1,667 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens (light theme only).
+ * Colours, fonts and motion are exposed to Tailwind via @theme.
+ */
+@theme {
+  --color-paper: #f5efe4;
+  --color-surface: #fbf8f2;
+  --color-note: #e8dcc8;
+  --color-ink: #34382f;
+  --color-ink-soft: #4f5347;
+  --color-muted: #62655a;
+  --color-accent: #795c46;
+  --color-accent-strong: #5e4635;
+  --color-line: #d3c4ab;
+  --color-line-strong: #857359;
+  --color-band: #34382f;
+  --color-band-text: #e8dcc8;
+  --color-band-accent: #c9a27f;
+
+  --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-hanken), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
+
+  --ease-journal: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root {
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+  --dur-ix: 220ms;
+  --dur-reveal: 480ms;
+  --measure: 68ch;
+  --header-h: 4rem;
+  color-scheme: light;
+}
+
+@layer base {
+  /* ---------- Base ---------- */
+
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-feature-settings: "kern", "liga";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-note);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  /* On the dark contact band the earth-brown ring is too faint (≈2:1); use the light accent. */
+  .bg-band :focus-visible {
+    outline-color: var(--color-band-accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  img,
+  svg {
+    max-width: 100%;
+  }
+
+
+}
+
+@layer components {
+  /* ---------- Layout ---------- */
+
+  .wrap {
+    width: 100%;
+    max-width: calc(1200px + 2 * var(--gutter-x));
+    margin-inline: auto;
+    padding-inline: var(--gutter-x);
+    --gutter-x: 20px;
+  }
+  @media (min-width: 640px) {
+    .wrap { --gutter-x: 32px; }
+  }
+  @media (min-width: 768px) {
+    .wrap { --gutter-x: 40px; }
+  }
+  @media (min-width: 1024px) {
+    .wrap { --gutter-x: 56px; }
+  }
+
+  .section {
+    padding-block: 6rem;
+  }
+  @media (min-width: 1024px) {
+    .section { padding-block: 8rem; }
+  }
+
+  /* ---------- Typography ---------- */
+
+  .t-display {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-variation-settings: "opsz" 72;
+    font-size: clamp(2.75rem, 1.9rem + 4.2vw, 5.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .t-h1 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-variation-settings: "opsz" 60;
+    font-size: clamp(2.25rem, 1.7rem + 2.6vw, 3.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+  .t-h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-variation-settings: "opsz" 36;
+    font-size: clamp(1.75rem, 1.45rem + 1.4vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .t-h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-variation-settings: "opsz" 24;
+    font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+    line-height: 1.25;
+  }
+  .t-lede {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-variation-settings: "opsz" 24;
+    font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+    line-height: 1.4;
+  }
+  .t-body-lg {
+    font-size: 1.1875rem;
+    line-height: 1.65;
+  }
+  .t-small {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .t-label {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+  .t-label-lg {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .measure {
+    max-width: var(--measure);
+  }
+
+  /* ---------- Links ---------- */
+
+  .link {
+    color: var(--color-accent);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--color-line-strong);
+    transition:
+      color var(--dur-fast) var(--ease-journal),
+      text-decoration-color var(--dur-fast) var(--ease-journal),
+      text-decoration-thickness var(--dur-fast) var(--ease-journal);
+  }
+  .link:hover {
+    color: var(--color-accent-strong);
+    text-decoration-color: var(--color-accent-strong);
+    text-decoration-thickness: 2px;
+  }
+
+  /* Quiet link: ink text, underline appears on hover */
+  .link-quiet {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--dur-fast) var(--ease-journal), color var(--dur-fast) var(--ease-journal);
+  }
+  .link-quiet:hover {
+    color: var(--color-accent-strong);
+    text-decoration-color: var(--color-accent-strong);
+  }
+
+  /* ---------- Rules ---------- */
+
+  .rule {
+    border: 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .double-rule {
+    height: 5px;
+    border-top: 1px solid var(--color-ink);
+    border-bottom: 1px solid var(--color-ink);
+  }
+
+  /* ---------- Journal prose (case studies, MDX) ---------- */
+
+  .prose-journal {
+    max-width: var(--measure);
+    font-size: 1.1875rem;
+    line-height: 1.65;
+  }
+  .prose-journal p:not([class]) {
+    margin-block: 0 1.5rem;
+  }
+  .prose-journal h3:not([class]) {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+    line-height: 1.25;
+    margin-block: 2.5rem 1rem;
+  }
+  .prose-journal ul:not([class]),
+  .prose-journal ol:not([class]) {
+    margin-block: 0 1.5rem;
+    padding-left: 1.25rem;
+  }
+  .prose-journal ul:not([class]) { list-style: none; padding-left: 0; }
+  .prose-journal ul:not([class]) > li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.625rem;
+  }
+  .prose-journal ul:not([class]) > li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    top: 0.15em;
+    font-size: 0.7em;
+    color: var(--color-accent);
+  }
+  .prose-journal ol:not([class]) {
+    list-style: none;
+    counter-reset: step;
+    padding-left: 0;
+  }
+  .prose-journal ol:not([class]) > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 2.5rem;
+    margin-bottom: 0.875rem;
+  }
+  .prose-journal ol:not([class]) > li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0.3em;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    color: var(--color-accent);
+  }
+  .prose-journal a:not([class]) {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 3px;
+  }
+  .prose-journal a:not([class]):hover {
+    color: var(--color-accent-strong);
+    text-decoration-thickness: 2px;
+  }
+  .prose-journal strong {
+    font-weight: 600;
+  }
+
+  /* ---------- Sidenotes ---------- */
+
+  .sidenote {
+    display: block;
+    margin: 0 0 1.5rem;
+    padding: 0.875rem 1rem;
+    background: var(--color-note);
+    border-left: 1px solid var(--color-line-strong);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+  .sidenote-num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-accent-strong);
+    margin-right: 0.5rem;
+  }
+  @media (min-width: 1024px) {
+    .has-margin {
+      position: relative;
+      padding-right: 17rem;
+      max-width: calc(var(--measure) + 17rem);
+    }
+    .sidenote {
+      float: right;
+      clear: right;
+      width: 14.5rem;
+      margin: 0.25rem -17rem 1.5rem 0;
+      padding: 0 0 0 1rem;
+      background: transparent;
+      border-left: 1px solid var(--color-line);
+    }
+  }
+
+
+  /* ---------- Visually hidden ---------- */
+
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Native <dialog> mobile menu */
+  dialog.menu-sheet {
+    margin: 0;
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    padding: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  dialog.menu-sheet::backdrop {
+    background: rgb(52 56 47 / 0.35);
+  }
+  /* Entrance: fade and settle (native <dialog> + @starting-style, no JavaScript). */
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.menu-sheet[open] {
+      animation: sheet-in 260ms var(--ease-journal) both;
+    }
+    dialog.menu-sheet[open] .sheet-item {
+      animation: rise-fade 420ms var(--ease-journal) both;
+      animation-delay: calc(80ms + var(--i, 0) * 45ms);
+    }
+  }
+  @keyframes sheet-in {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media print {
+    .no-print { display: none !important; }
+    body { background: #fff; }
+  }
+
+}
+
+/*
+ * Interaction system lives in the utilities layer so its :hover / :focus states win over
+ * plain Tailwind utilities (border-line, bg-*) on the same element.
+ */
+@layer utilities {
+  /* ---------- Interactive surfaces (Portfolio 2.0) ----------
+   * One interaction language for every clickable row or card.
+   *   .ix         the surface (row, card). Lifts, takes the surface colour, border strengthens.
+   *   .ix-link    the single link inside. Its ::after stretches over the whole surface,
+   *               so the entire row is the target without nesting links.
+   *   .ix-title   turns accent.   .ix-no  journal number / metadata accent.
+   *   .ix-arrow   moves right (→) or up-right (↗ with .ix-arrow-out).
+   * Pointer hover, keyboard :focus-visible and touch :active all get the same feedback.
+   * Transform only: nothing around the surface moves.
+   */
+  .ix {
+    position: relative;
+    isolation: isolate;
+    transition:
+      transform var(--dur-ix) var(--ease-journal),
+      background-color var(--dur-ix) var(--ease-journal),
+      border-color var(--dur-ix) var(--ease-journal),
+      box-shadow var(--dur-ix) var(--ease-journal);
+  }
+  /* Rows without their own box get a soft inset so the surface colour has breathing room. */
+  .ix-row {
+    margin-inline: -0.75rem;
+    padding-inline: 0.75rem;
+  }
+  .ix-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  /* Secondary links inside a surface stay independently clickable. */
+  .ix .ix-raise {
+    position: relative;
+    z-index: 2;
+  }
+  .ix .ix-title,
+  .ix .ix-no {
+    transition: color var(--dur-ix) var(--ease-journal);
+  }
+  .ix .ix-arrow {
+    display: inline-block;
+    transition:
+      transform var(--dur-ix) var(--ease-journal),
+      opacity var(--dur-ix) var(--ease-journal);
+  }
+  .ix .ix-arrow-dim {
+    opacity: 0.5;
+  }
+
+  .ix:is(:focus-visible, :has(.ix-link:focus-visible)),
+  .ix:active {
+    background-color: var(--color-surface);
+    border-color: var(--color-line-strong);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ix:hover {
+      background-color: var(--color-surface);
+      border-color: var(--color-line-strong);
+      transform: translateY(-3px);
+      box-shadow: 0 1px 0 var(--color-line), 0 14px 28px -22px rgb(52 56 47 / 0.45);
+    }
+  }
+  .ix:is(:focus-visible, :has(.ix-link:focus-visible)) {
+    transform: translateY(-3px);
+    box-shadow: 0 1px 0 var(--color-line), 0 14px 28px -22px rgb(52 56 47 / 0.45);
+  }
+  .ix:active {
+    transform: translateY(-1px);
+    box-shadow: none;
+    transition-duration: 80ms;
+  }
+  .ix:is(:hover, :focus-visible, :has(.ix-link:focus-visible), :active) .ix-title {
+    color: var(--color-accent-strong);
+  }
+  .ix:is(:hover, :focus-visible, :has(.ix-link:focus-visible), :active) .ix-no {
+    color: var(--color-accent-strong);
+  }
+  .ix:is(:hover, :focus-visible, :has(.ix-link:focus-visible), :active) .ix-arrow {
+    opacity: 1;
+    transform: translateX(4px);
+  }
+  .ix:is(:hover, :focus-visible, :has(.ix-link:focus-visible), :active) .ix-arrow-out {
+    transform: translate(3px, -3px);
+  }
+  .ix:is(:hover, :focus-visible, :has(.ix-link:focus-visible), :active) .ix-arrow-back {
+    transform: translateX(-4px);
+  }
+  /* Focus ring belongs to the whole surface, not the small link inside it. */
+  .ix:has(.ix-link:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .ix .ix-link:focus-visible {
+    outline: none;
+  }
+
+  /* Dark-band variant (contact profiles). */
+  .ix-band .ix-title,
+  .ix-band .ix-arrow {
+    transition: color var(--dur-ix) var(--ease-journal), transform var(--dur-ix) var(--ease-journal);
+  }
+
+  /* ---------- Inline arrow links (text links with a trailing arrow) ---------- */
+
+  .arrow-link .arrow {
+    display: inline-block;
+    transition: transform var(--dur-ix) var(--ease-journal);
+  }
+  .arrow-link:is(:hover, :focus-visible) .arrow {
+    transform: translateX(4px);
+  }
+  .arrow-link:is(:hover, :focus-visible) .arrow-out {
+    transform: translate(2px, -2px);
+  }
+
+  /* ---------- Buttons ---------- */
+
+  .btn {
+    transition:
+      background-color var(--dur-ix) var(--ease-journal),
+      color var(--dur-ix) var(--ease-journal),
+      border-color var(--dur-ix) var(--ease-journal),
+      transform 80ms var(--ease-journal);
+  }
+  .btn .arrow {
+    display: inline-block;
+    transition: transform var(--dur-ix) var(--ease-journal);
+  }
+  .btn:is(:hover, :focus-visible) .arrow {
+    transform: translateX(4px);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  /* ---------- Navigation underline ---------- */
+
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.6rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform var(--dur-base) var(--ease-journal);
+  }
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+  .nav-link[aria-current="page"]::after {
+    background: var(--color-accent);
+    transform: scaleX(1);
+  }
+
+  /* ---------- Animated underline for large links (contact email) ---------- */
+
+  .draw-underline {
+    background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--u-base), var(--u-base));
+    background-size: 0% 1px, 100% 1px;
+    background-position: 0 100%, 0 100%;
+    background-repeat: no-repeat;
+    text-decoration: none;
+    transition: background-size var(--dur-reveal) var(--ease-journal), color var(--dur-ix) var(--ease-journal);
+  }
+  .draw-underline:is(:hover, :focus-visible) {
+    background-size: 100% 1px, 100% 1px;
+  }
+
+  /* ---------- Hero entrance (CSS only: works without JavaScript) ----------
+   * The name and tagline move but never fade, so they paint immediately (no LCP delay).
+   * Supporting lines rise and fade in a short stagger.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: rise 640ms var(--ease-journal) both;
+      animation-delay: calc(var(--i, 0) * 80ms);
+    }
+    .rise-fade {
+      animation: rise-fade 560ms var(--ease-journal) both;
+      animation-delay: calc(120ms + var(--i, 0) * 80ms);
+    }
+  }
+  @keyframes rise {
+    from { transform: translateY(14px); }
+    to { transform: none; }
+  }
+  @keyframes rise-fade {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* ---------- Reading progress (case studies; scroll-driven, no JavaScript) ---------- */
+
+  .read-progress {
+    display: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    .read-progress {
+      display: block;
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: calc(var(--header-h) - 1px);
+      z-index: 41;
+      height: 2px;
+      background: var(--color-accent);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      animation: read-progress linear both;
+      animation-duration: auto;
+      animation-timeline: scroll(root block);
+    }
+  }
+  @keyframes read-progress {
+    to { transform: scaleX(1); }
+  }
+
+  /* ---------- Contents rail ---------- */
+
+  .toc-item {
+    position: relative;
+  }
+  .toc-item::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 0.35rem;
+    bottom: 0.35rem;
+    width: 2px;
+    background: var(--color-accent);
+    transform: scaleY(0);
+    transition: transform var(--dur-base) var(--ease-journal);
+  }
+  .toc-item[aria-current="location"]::before {
+    transform: scaleY(1);
+  }
+
+}
+
+/* ---------- Reveal (one-time fade-up; disabled for reduced motion) ---------- */
+
+[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(8px);
+}
+[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-reveal) var(--ease-journal),
+    transform var(--dur-reveal) var(--ease-journal);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+

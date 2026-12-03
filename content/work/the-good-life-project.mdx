@@ -1,0 +1,112 @@
+{/*
+  Nº 01 · The Good Life Project
+  Sources: owner's confirmed brief §3 (confirmed contribution and AI attribution);
+  the project's own files (verified scale indicators: 5,231 passages,
+  six works, five authors, 166 countries; wellbeing data 2005–2021, checked against the processed data).
+  Motivation: the user's own statement, 3 Dec 2026. Detailed figures are intentionally not published.
+*/}
+
+<Section id="question" n="01" title="The question">
+
+Philosophers have argued for more than two thousand years about what makes a life go well. The Stoics held that virtue is enough. Aristotle argued that a good life also needs friends and a measure of good fortune. Nietzsche asked people to create meaning for themselves.
+
+Today, the World Happiness Report's Life Ladder records how people around the world rate their own lives on a scale from 0 to 10. This project asks how Stoic, Aristotelian and Nietzschean ideas about virtue, freedom and suffering compare with what that contemporary wellbeing data shows.
+
+</Section>
+
+<Section id="why" n="02" title="Why the question matters">
+
+My motivation was to connect philosophies that are around two thousand years old with how ordinary people rate their happiness and life satisfaction today, measured by the Life Ladder, and to draw conclusions from that comparison: how far those ideas still play a meaningful role in people's lives now.
+
+The question links a debate spanning thousands of years with a measurable, present-day indicator of life satisfaction. That makes it a useful test of how interpretive and quantitative methods can be combined without collapsing one into the other.
+
+</Section>
+
+<Section id="approach" n="03" title="The approach">
+
+The research was organised as a phased pipeline, designed in advance:
+
+1. **Prepare the philosophical text corpus.** Classic public-domain translations, cleaned and divided into comparable passages.
+2. **Prepare the wellbeing data.** Country-level World Happiness Report data, checked and cleaned.
+3. **Analyse each source separately.** Language patterns in the texts; statistical associations in the wellbeing data.
+4. **Compare the findings carefully.** Set side by side, without treating a philosophical passage and a survey response as the same kind of evidence.<Sidenote>A passage records an argument; a Life Ladder score records a self-rating. The project never treats one as a measurement of the other.</Sidenote>
+
+<div className="not-prose my-10 border border-line bg-surface p-6 sm:p-8">
+  <FieldDiagram />
+</div>
+
+</Section>
+
+<Section id="methods" n="04" title="Methods & tools">
+
+<MethodList
+  items={[
+    { method: "Text preparation", purpose: "Cleaning six public-domain translations from Project Gutenberg and dividing them into comparable passages." },
+    { method: "Language-pattern analysis", purpose: "Comparing the vocabulary each tradition uses around ideas such as virtue, suffering and freedom, and testing whether passages can be told apart by tradition." },
+    { method: "Wellbeing analysis", purpose: "Statistical models of how income, health, social support, freedom and emotions relate to Life Ladder scores across countries." },
+    { method: "Tableau", purpose: "Three dashboards, built chart by chart, for exploring and presenting the results." },
+  ]}
+/>
+
+The pipeline was written in Python; the dashboards were built in Tableau.
+
+</Section>
+
+<Section id="contribution" n="05" title="What I did">
+
+<ContributionLedger
+  rows={[
+    {
+      term: "I did",
+      items: [
+        "Formulated the research question and its interdisciplinary framing",
+        "Created the prompts, methodology and phased research pipeline, and designed the pipeline's sequence",
+        "Built the Tableau visualisations chart by chart and assembled three dashboards",
+        "Interpreted the findings, developed the conclusions and created the final presentation",
+      ],
+    },
+  ]}
+/>
+
+</Section>
+
+<Section id="collaboration" n="06" title="Collaboration & AI assistance">
+
+This was an individual project for the Data Processing and Wrangling course.
+
+<ContributionLedger
+  label="Collaboration ledger"
+  rows={[
+    { term: "Team", items: ["Individual project"] },
+    {
+      term: "AI-assisted",
+      items: ["Antigravity supported phase-by-phase execution of the pipeline I designed, including structuring and running it"],
+    },
+  ]}
+/>
+
+The research question, methodology, pipeline design, Tableau dashboards, interpretation and conclusions are my own work.
+
+</Section>
+
+<Section id="findings" n="07" title="Findings & limits">
+
+The analysis drew on **5,231 passages from six works by five authors**, and on **wellbeing data covering 166 countries from 2005 to 2021**.
+
+- Across countries, **social support** stood out as one of the strongest associations with life evaluations, alongside income and health. This echoes Aristotle's emphasis on friendship and community.
+- **Negative emotions mattered less than expected.** Once social support, positive emotions and trust in institutions were taken into account, their link with life evaluations was no longer statistically distinguishable from zero.
+- The three traditions use **distinguishable vocabularies**: the text analysis could tell their passages apart.
+
+<LimitsNote>
+  <p>Survey measures don't capture philosophical virtues directly, and the texts are historical English translations. Country-level patterns are associations, not causes, and they say nothing about any individual person. The comparison shows where ancient ideas and modern data echo each other. It does not prove a philosophical theory.</p>
+</LimitsNote>
+
+</Section>
+
+<Section id="takeaways" n="08" title="Key takeaways">
+
+- The project turned a very broad question into four phases, each with defined inputs and outputs.
+- Keeping texts and survey data as separate units of analysis allowed them to be compared without treating one as a measurement of the other.
+- The division of work was explicit: research design, dashboards and interpretation by me; pipeline execution supported by an AI tool.
+
+</Section>

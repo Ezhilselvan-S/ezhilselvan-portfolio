@@ -1,0 +1,45 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# testing
+playwright-report/
+test-results/
+
+# env & secrets (the site uses none; ignore defensively)
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.keystore
+credentials*.json
+service-account*.json
+secrets*
+.npmrc
+.netrc
+
+# private local config (withheld-fact guard rules; original photo locations)
+scripts/guard.private.json
+scripts/portraits.private.json
+
+# deployment links (Vercel writes project/org IDs here)
+.vercel
+
+# logs & editors
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.idea/
+.vscode/
+
+# os
+.DS_Store
+.Rhistory

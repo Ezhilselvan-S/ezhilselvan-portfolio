@@ -1,0 +1,104 @@
+{/*
+  Nº 02 · TOEHO AI Technology: multi-platform social-media analytics (two-member team)
+  Sources: owner's confirmed brief §4 (team split, personal platforms, Streamlit, AI tools);
+  internship record (role, dates, Hindi-English content).
+  Dashboard views, detailed figures and internal material are intentionally not published.
+*/}
+
+<Section id="question" n="01" title="The question">
+
+Over about three months, a two-member team at TOEHO AI Technology studied public discussion of a public issue in India across several social-media platforms. The project asked how that discussion differed between platforms, and how far automated sentiment and topic methods could be trusted on text that mixes Hindi, Hinglish and English.
+
+</Section>
+
+<Section id="why" n="02" title="Why the question matters">
+
+Social-media text that mixes languages and scripts is difficult for standard language tools. That makes the reliability of automated labels a research question in its own right, not just a technical detail.
+
+</Section>
+
+<Section id="approach" n="03" title="The approach">
+
+The project ran in phases:
+
+1. **Multi-platform data collection**
+2. **Cleaning and preparing multilingual text**
+3. **Analysis:** sentiment, topics, keyword-based classification and statistical comparison across platforms
+4. **Benchmarking transformer models** on the multilingual text
+5. **Dashboard and presentation,** covering the methodology and its limitations<Sidenote>Progress reviews every two days shaped methodological choices as the project went on.</Sidenote>
+
+</Section>
+
+<Section id="methods" n="04" title="Methods & tools">
+
+<MethodList
+  items={[
+    { method: "Data collection", purpose: "Gathering public posts and comments from several social-media platforms." },
+    { method: "Text preparation", purpose: "Cleaning messy, multilingual text (Hindi, Hinglish and English) so it could be analysed." },
+    { method: "NLP analysis", purpose: "Sentiment analysis, topic modelling and keyword-based classification." },
+    { method: "Statistical comparison", purpose: "Testing whether patterns differed between platforms." },
+    { method: "Model benchmarking", purpose: "Comparing transformer models on the multilingual text." },
+    { method: "Dashboard", purpose: "An interactive research dashboard built with Streamlit." },
+  ]}
+/>
+
+</Section>
+
+<Section id="contribution" n="05" title="What I did">
+
+<ContributionLedger
+  rows={[
+    {
+      term: "I did",
+      items: [
+        "Collected the project's data from YouTube, Instagram and X",
+        "Worked with my teammate on the shared workstreams listed in the next section",
+      ],
+    },
+  ]}
+/>
+
+</Section>
+
+<Section id="collaboration" n="06" title="Collaboration & AI assistance">
+
+<ContributionLedger
+  label="Collaboration ledger"
+  rows={[
+    { term: "With my teammate", items: ["My teammate collected data from the project's remaining platforms"] },
+    {
+      term: "Shared",
+      items: [
+        "Cleaning and preparing the multilingual text",
+        "NLP and sentiment analysis, and topic modelling",
+        "Transformer-model benchmarking",
+        "Dashboard development and the final presentation",
+      ],
+    },
+    { term: "AI-assisted", items: ["Claude and Antigravity supported complex areas of the coding"] },
+  ]}
+/>
+
+</Section>
+
+<Section id="findings" n="07" title="Outcome & limits">
+
+The project produced an interactive research dashboard, presented together with its methodology and limitations.
+
+- Tone varied noticeably between platforms. This is an association in the collected data, not an explanation of why.
+- A central methodological point: **sentiment is not the same as stance.** A comment can sound negative about an issue while supporting the cause it discusses, so negative sentiment cannot simply be read as opposition.
+
+<LimitsNote>
+  <p>People who post on social media are not a representative sample of the public, and automated labels are imperfect, especially on mixed-language text. Patterns in the collected posts describe that collection, not public opinion as a whole. Dashboard views and detailed results are not shown here.</p>
+</LimitsNote>
+
+</Section>
+
+<Section id="learned" n="08" title="What I learned">
+
+- Preparing messy, multilingual text is a large part of research quality.
+- Analytical labels, such as sentiment, need to be questioned rather than taken at face value.
+- Limitations should be communicated alongside findings, not after them.
+- Regular progress reviews build accountability and better methodological choices.
+
+</Section>

@@ -1,0 +1,140 @@
+{/*
+  Nº 03 · APSI Technologies: two workstreams on sample Kaggle data
+  Sources: owner's confirmed brief §5 (credit-risk contribution, three Scikit-learn models in
+  Google Colab, Random Forest best, Claude support, Kaggle sample data); internship record (dates, task title);
+  project reports (high-level findings).
+  Workstream B (e-commerce) carries NO personal-ownership claim.
+  Section 08 process: user request 3 Dec 2026 ("first internship"; analyst workflow), steps limited to the
+  confirmed contribution (§5) and the report's use-case structure.
+  Model details, metrics and unsupported projections are intentionally not published.
+*/}
+
+<Section id="question" n="01" title="The question">
+
+During the internship at APSI Technologies, two workstreams used **sample datasets from Kaggle**:
+
+<Workstream label="Workstream A" title="Credit-risk analysis & modelling">
+
+What distinguishes approved from rejected loan applications, and how well can a model predict the approval decision?
+
+</Workstream>
+
+<Workstream label="Workstream B" title="E-commerce / omnichannel analysis">
+
+Where do online shoppers drop out of the purchase funnel, and how do device and marketing channel relate to conversion?
+
+</Workstream>
+
+</Section>
+
+<Section id="why" n="02" title="Why the question matters">
+
+Loan decisions combine several financial indicators at once, which makes them a natural case for both exploratory analysis and predictive modelling. Online shopping funnels show, step by step, where intentions stop turning into purchases.
+
+</Section>
+
+<Section id="approach" n="03" title="The approach">
+
+<Workstream label="Workstream A" title="Credit risk">
+
+1. Clean and process the sample loan dataset
+2. Explore and analyse the applications
+3. Visualise the results and build a dashboard
+4. Build and compare three machine-learning models
+5. Write the analysis up as business use cases
+
+</Workstream>
+
+<Workstream label="Workstream B" title="E-commerce">
+
+An exploratory analysis of a sample e-commerce dataset, organised as business use cases (problem, objective, findings and scenario-based recommendations).
+
+</Workstream>
+
+</Section>
+
+<Section id="methods" n="04" title="Methods & tools">
+
+<MethodList
+  items={[
+    { method: "Python", purpose: "Data cleaning, processing, analysis and visualisation." },
+    { method: "Scikit-learn in Google Colab", purpose: "Three machine-learning models for the loan-approval decision; Random Forest performed best for this particular problem." },
+    { method: "Statistical analysis & dashboarding", purpose: "Summarising patterns in the loan applications and presenting them visually." },
+    { method: "Funnel analysis", purpose: "Workstream B: comparing conversion across funnel steps, devices and marketing channels in the sample data." },
+  ]}
+/>
+
+</Section>
+
+<Section id="contribution" n="05" title="What I did">
+
+<ContributionLedger
+  label="Contribution ledger · Workstream A (credit risk)"
+  rows={[
+    {
+      term: "I did",
+      items: [
+        "Data cleaning, processing, analysis, visualisation, statistical work and dashboarding",
+        "Built the three machine-learning models with Scikit-learn in Google Colab",
+        "Wrote the Python scripts",
+      ],
+    },
+  ]}
+/>
+
+This page lists individual contributions for Workstream A only.
+
+</Section>
+
+<Section id="collaboration" n="06" title="Collaboration & AI assistance">
+
+<ContributionLedger
+  label="Collaboration ledger · Workstream A"
+  rows={[{ term: "AI-assisted", items: ["Claude supported complex areas of the code"] }]}
+/>
+
+Both workstreams used public sample datasets from Kaggle rather than company records.
+
+</Section>
+
+<Section id="findings" n="07" title="Findings & limits">
+
+<Workstream label="Workstream A" title="Credit risk">
+
+- A high credit score on its own did not guarantee approval. Among high-scoring applicants who were rejected, loan amounts were very large relative to income.
+- Of the three models, **Random Forest performed best** for this problem.
+
+</Workstream>
+
+<Workstream label="Workstream B" title="E-commerce">
+
+- In the sample data, mobile sessions converted less often than desktop sessions, with the largest drop at the payment step.
+- Recommendations, such as reallocating a notional marketing budget towards better-converting channels and cart-recovery reminders, are **hypothetical** and based on sample data.
+
+</Workstream>
+
+<LimitsNote>
+  <p>Both datasets are Kaggle samples, not records from a real lender or retailer. Nothing here was deployed. The credit work models the approval decision and does not predict loan default, and the e-commerce recommendations were never tested in practice.</p>
+</LimitsNote>
+
+</Section>
+
+<Section id="learned" n="08" title="What I learned">
+
+APSI was my first internship, and the credit-risk workstream showed me how an analyst works end to end: from a raw dataset to a conclusion that is ready to present. The process I followed:
+
+1. **Start from the business question.** Each analysis began with a problem statement and a business objective, before any code was written.
+2. **Get to know the raw data.** Read what each column means, check data types and look for missing, inconsistent or implausible values.
+3. **Clean and prepare it.** Fix types and formats, handle missing and invalid entries, and keep a dataset that can be trusted for analysis.
+4. **Explore.** Compare approved and rejected applications across the financial indicators, and look for patterns and exceptions.
+5. **Summarise and visualise.** Turn the patterns into statistical summaries, charts and a dashboard that someone else can read.
+6. **Model.** Build three machine-learning models with Scikit-learn and compare them; Random Forest performed best for this problem.
+7. **Interpret and present.** Write each analysis up as a business use case (problem, objective, key findings and recommendations), stating that recommendations based on sample data are hypothetical.
+
+Along the way:
+
+- Moving from describing what has happened towards modelling what might happen.
+- Starting from the question an analysis is meant to answer, rather than from the code.
+- Bringing separate analytical steps together into one workflow.
+
+</Section>
