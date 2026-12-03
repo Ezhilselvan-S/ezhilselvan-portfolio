@@ -26,7 +26,6 @@ export function SiteFooter() {
               ))}
           </ul>
         </nav>
-        <p className="t-label text-muted">Set in Newsreader &amp; Hanken Grotesk</p>
       </div>
     </footer>
   );
